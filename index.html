@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ar"><head><meta name="color-scheme" content="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maths بلا عقدة | رياضيات البكالوريا</title><link rel="icon" href="data:,"><style id="page-css">*{box-sizing:border-box}html{-webkit-text-size-adjust:100%} body{margin:0} :root{--ds-page:#fdfcfb;--ds-ink:#4d3533;--ds-ink-2:rgba(77,53,51,.7);--ds-ink-4:rgba(77,53,51,.2);--ds-hairline:rgba(77,53,51,.1);--ds-teal:#73a89a;--ds-raised:#f6f2ef} .site-page{padding:24px;width:100%;max-width:1040px;display:flex;flex-direction:column;gap:48px;margin:auto;font:14px/24px system-ui,sans-serif;color:var(--ds-ink)} .site-page[lang=ar]{font-family:'Plex Arabic',system-ui,sans-serif} .site-page>*{min-width:0} .site-page :focus-visible{outline:2px solid var(--ds-ink);outline-offset:2px} .site-note{margin:0;color:var(--ds-ink-2);max-width:72ch} .site-inline-link{color:inherit;text-underline-offset:.2em} @media(min-width:720px){.site-page{padding:36px}}
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_0_END) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_1_END) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_2_END) format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_3_END) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_4_END) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_5_END) format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_6_END) format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plex Arabic'; src: url(PAGE_ASSET_7_END) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+    --paper: #fbf8f2;
+    --paper-2: #f4efe6;
+    --ink: #16233c;
+    --ink-2: #4c566b;
+    --accent: #cf4326;
+    --tint: #eceff5;
+    --hairline: rgba(22, 35, 60, 0.12);
+    --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Plex Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.mx { overflow-x: hidden; }
+
+.mx-wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* top bar */
+.mx-top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(251, 248, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+}
+.mx-top-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+}
+.mx-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+.mx-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fbf8f2;
+    font-size: 16px;
+    line-height: 1;
+    padding-bottom: 2px;
+}
+.mx-brand-dim { color: var(--ink-2); font-weight: 500; }
+.mx-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+}
+
+/* hero */
+.mx-hero {
+    position: relative;
+    padding: 34px 0 0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 33px,
+        rgba(22, 35, 60, 0.055) 33px,
+        rgba(22, 35, 60, 0.055) 34px
+    );
+    background-position: 0 8px;
+}
+.mx-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    text-transform: none;
+}
+.mx-h1 {
+    margin: 12px 0 0;
+    font-size: clamp(38px, 11vw, 74px);
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.mx-h1-accent { color: var(--accent); }
+.mx-lede {
+    margin: 16px 0 0;
+    max-width: 54ch;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--ink-2);
+}
+.mx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+.mx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fbf8f2;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+.mx-btn:active { transform: translateY(1px); }
+.mx-btn-quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--hairline);
+}
+
+.mx-cover { margin: 30px 0 0; }
+.mx-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--hairline);
+    background: var(--paper-2);
+}
+.mx-cover figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+/* facts */
+.mx-facts {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--hairline);
+}
+.mx-facts li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.mx-facts li:nth-child(odd) { padding-inline-end: 14px; }
+.mx-facts li:nth-child(even) { padding-inline-start: 14px; border-inline-start: 1px solid var(--hairline); }
+.mx-fact-value { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.mx-fact-note { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+
+/* sections */
+.mx-sec { padding: 54px 0 0; }
+.mx-sec-tint {
+    margin-top: 54px;
+    padding: 46px 0 50px;
+    background: var(--tint);
+}
+.mx-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+}
+.mx-label-light { color: #f0a58c; }
+.mx-h2 {
+    margin: 10px 0 0;
+    font-size: clamp(24px, 6.4vw, 36px);
+    line-height: 1.24;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+}
+.mx-note {
+    margin: 14px 0 0;
+    max-width: 58ch;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-2);
+}
+
+/* lesson cards */
+.mx-grid {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+.mx-card {
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.mx-card-img { background: var(--paper-2); }
+.mx-card-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+.mx-card-body { padding: 14px 16px 18px; }
+.mx-card-fr {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+}
+.mx-card-ar {
+    margin: 4px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.mx-card-body p {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+
+.mx-more {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--hairline);
+}
+.mx-more-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+}
+.mx-more ul {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.mx-more li {
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+}
+
+/* branches */
+.mx-branches {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+}
+.mx-branches li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        'code name'
+        'code detail';
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+    align-items: start;
+}
+.mx-branch-code {
+    grid-area: code;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fbf8f2;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.mx-branch-name { grid-area: name; font-size: 16px; font-weight: 700; }
+.mx-branch-detail { grid-area: detail; justify-self: start; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+
+/* steps */
+.mx-steps {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    counter-reset: step;
+}
+.mx-steps li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--hairline);
+}
+.mx-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+.mx-steps h3 { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+.mx-steps p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--ink-2); }
+
+/* cta */
+.mx-cta {
+    margin-top: 56px;
+    padding: 52px 0 56px;
+    background: var(--ink);
+    color: #f7f3ea;
+}
+.mx-cta-h {
+    margin: 10px 0 22px;
+    font-size: clamp(24px, 6.6vw, 40px);
+    line-height: 1.22;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    max-width: 20ch;
+}
+.mx-btn-invert {
+    background: #f7f3ea;
+    color: var(--ink);
+    border-color: #f7f3ea;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+}
+
+/* footer */
+.mx-foot { padding: 26px 0 34px; background: var(--paper-2); }
+.mx-foot p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-2);
+    max-width: 52ch;
+}
+.mx-foot-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.mx-foot-links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hairline); padding-bottom: 1px; }
+
+@media (min-width: 720px) {
+    .mx-wrap { padding: 0 36px; }
+    .mx-hero { padding-top: 46px; }
+    .mx-facts { grid-template-columns: repeat(4, 1fr); }
+    .mx-facts li:nth-child(even) { padding-inline-start: 18px; }
+    .mx-facts li:not(:first-child) { padding-inline-start: 18px; border-inline-start: 1px solid var(--hairline); }
+    .mx-facts li:nth-child(odd) { padding-inline-end: 18px; }
+    .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .mx-sec { padding-top: 66px; }
+    .mx-sec-tint { margin-top: 66px; padding: 56px 0 60px; }
+    .mx-branches li { grid-template-columns: 60px 200px 1fr; grid-template-areas: 'code name detail'; align-items: center; }
+    .mx-branches { margin-top: 26px; }
+    .mx-cover { margin-top: 36px; }
+    .mx-lede { font-size: 17px; }
+}
+
+@media (min-width: 1000px) {
+    .mx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mx-cover img { max-height: 520px; }
+}
+
+@media (max-width: 719px) {
+    .mx-hero { padding-top: 16px; }
+}
+</style><!--
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--></head><body><div id="root"><div class="mx" dir="rtl" id="top"><header class="mx-top"><div class="mx-wrap mx-top-in"><a class="mx-brand" href="#top"><span aria-hidden="true" class="mx-mark">∫</span><span>Maths <span class="mx-brand-dim">بلا عقدة</span></span></a><a class="mx-top-link" href="https://youtube.com/@mathsbila3o2de" rel="noopener noreferrer" target="_blank">القناة<span aria-hidden="true">↗</span></a></div></header><main><section class="mx-hero"><div class="mx-wrap"><div class="mx-eyebrow">قناة يوتيوب · رياضيات البكالوريا</div><h1 class="mx-h1">الرياضيات<br/><span class="mx-h1-accent">بلا عقدة.</span></h1><p class="mx-lede">دروس الرياضيات للبكالوريا بالدارجة اللبنانية، ومع المصطلحات بالفرنسي متل ما بتسمعها بالصف: <bdi>dérivée, intégrale, limite, suites, nombres complexes</bdi>.</p><div class="mx-actions"><a class="mx-btn" href="https://youtube.com/@mathsbila3o2de" rel="noopener noreferrer" target="_blank">شوف القناة على يوتيوب</a><a class="mx-btn mx-btn-quiet" href="#lessons">شو بينشرح</a></div><figure class="mx-cover"><img alt="إطار من إحدى دروس القناة" loading="eager" data-page-asset="PAGE_ASSET_8_END"/><figcaption>فيديو أفقي، الدرس خطوة خطوة وبعده تمارين، حسب منهج <bdi>CRDP</bdi> والامتحانات الرسمية.</figcaption></figure><ul class="mx-facts"><li><span class="mx-fact-value">٧٠ فيديو</span><span class="mx-fact-note">كل الدروس مرفوعة على القناة</span></li><li><span class="mx-fact-value">GS · SV · ES</span><span class="mx-fact-note">بكالوريا بثلاث فروع</span></li><li><span class="mx-fact-value">بريفيه</span><span class="mx-fact-note">دروس للبريفيه كمان</span></li><li><span class="mx-fact-value">CRDP</span><span class="mx-fact-note">حسب البرنامج والامتحانات الرسمية</span></li></ul></div></section><section class="mx-sec" id="lessons"><div class="mx-wrap"><div class="mx-label">شو بينشرح</div><h2 class="mx-h2">الدروس اللي عالقناة، ومين بيحتاجها.</h2><div class="mx-grid"><article class="mx-card"><div class="mx-card-img"><img alt="إطار من درس الاشتقاق على القناة" loading="eager" data-page-asset="PAGE_ASSET_9_END"/></div><div class="mx-card-body"><div class="mx-card-fr" dir="ltr">Dérivation</div><h3 class="mx-card-ar">الاشتقاق</h3><p>من التعريف للقواعد، وبعده تمارين على المنحنى والمماس.</p></div></article><article class="mx-card"><div class="mx-card-img"><img alt="إطار من درس الدوال العكسية على القناة" loading="eager" data-page-asset="PAGE_ASSET_10_END"/></div><div class="mx-card-body"><div class="mx-card-fr" dir="ltr">Fonctions réciproques</div><h3 class="mx-card-ar">الدوال العكسية</h3><p>الرسم، التناظر، وكيف بتستعملها بالتمرين.</p></div></article><article class="mx-card"><div class="mx-card-img"><img alt="إطار من درس الدالة الأسّية على القناة" loading="eager" data-page-asset="PAGE_ASSET_11_END"/></div><div class="mx-card-body"><div class="mx-card-fr" dir="ltr">Fonction exponentielle</div><h3 class="mx-card-ar">الدالة الأسّية</h3><p>الخصائص، المعادلات، ودراسة الدالة كاملة.</p></div></article><article class="mx-card"><div class="mx-card-img"><img alt="إطار من درس الاحتمال الشرطي على القناة" loading="eager" data-page-asset="PAGE_ASSET_12_END"/></div><div class="mx-card-body"><div class="mx-card-fr" dir="ltr">Probabilité conditionnelle</div><h3 class="mx-card-ar">الاحتمال الشرطي</h3><p>الشجرة، والاحتمال الكلي، والاستقلال.</p></div></article><article class="mx-card"><div class="mx-card-img"><img alt="إطار من درس الإحصاء بمتغيّرين على القناة" loading="eager" data-page-asset="PAGE_ASSET_13_END"/></div><div class="mx-card-body"><div class="mx-card-fr" dir="ltr">Séries statistiques</div><h3 class="mx-card-ar">الإحصاء بمتغيّرين</h3><p>معادلة الانحدار، ومعامل الارتباط، والتوقّع.</p></div></article></div><div class="mx-more"><span class="mx-more-label">وكمان</span><ul><li dir="ltr">Le dénombrement</li><li dir="ltr">Fonctions rationnelles</li><li dir="ltr">Continuité et TVI</li><li dir="ltr">Fonctions de l’économie</li><li dir="ltr">Dérivée seconde et convexité</li><li dir="ltr">Module et argument</li><li dir="ltr">Forme exponentielle</li></ul></div></div></section><section class="mx-sec mx-sec-tint"><div class="mx-wrap"><div class="mx-label">الفروع</div><h2 class="mx-h2">كل فرع بدروسه.</h2><p class="mx-note">الدروس مرفوعة حسب الفرع، وكل فيديو مكتوب عليه فرعه ورقم الدرس، فبتعرف من أول نظرة وين بتيجي.</p><ul class="mx-branches"><li><span class="mx-branch-code" dir="ltr">GS</span><span class="mx-branch-name">العلوم العامة</span><span class="mx-branch-detail">دروس GS بترتيبها، من الأعداد العُقدية للهندسة.</span></li><li><span class="mx-branch-code" dir="ltr">SV</span><span class="mx-branch-name">علوم الحياة</span><span class="mx-branch-detail">دروس SV: الاشتقاق، الأسّية، اللوغاريتم، والاحتمالات.</span></li><li><span class="mx-branch-code" dir="ltr">ES</span><span class="mx-branch-name">الاقتصاد والاجتماع</span><span class="mx-branch-detail">دروس ES: الدوال، الإحصاء، ودوال الاقتصاد.</span></li></ul></div></section><section class="mx-sec"><div class="mx-wrap"><div class="mx-label">كيف بيجي الدرس</div><h2 class="mx-h2">مش مقتطع. درس كامل، وبعده تمارين.</h2><ol class="mx-steps"><li><span aria-hidden="true" class="mx-step-num">1</span><div><h3>فيديو طويل وأفقي</h3><p>الدرس كامل بمقطع واحد، مش مقسوم لقصاصات قصيرة. بتفتح، بتسمع، وبترجع للجزء اللي بدك ياه.</p></div></li><li><span aria-hidden="true" class="mx-step-num">2</span><div><h3>الدرس، وبعده التمارين</h3><p>كل فيديو بيشرح الدرس خطوة خطوة، وبيكمّل بتمارين على نفس الفكرة.</p></div></li><li><span aria-hidden="true" class="mx-step-num">3</span><div><h3>بالدارجة، والمصطلح بالفرنسي</h3><p>الشرح بالدارجة اللبنانية، والمصطلح بالفرنسي متل ما بتسمعه بالصف.</p></div></li></ol></div></section><section class="mx-cta"><div class="mx-wrap"><div class="mx-label mx-label-light">على يوتيوب</div><h2 class="mx-cta-h">افتح القناة، وبلّش من أول درس.</h2><a class="mx-btn mx-btn-invert" href="https://youtube.com/@mathsbila3o2de" rel="noopener noreferrer" target="_blank"><span dir="ltr">@mathsbila3o2de</span></a></div></section></main><footer class="mx-foot"><div class="mx-wrap"><p>صفحة من إعداد عزّت سيد للقناة. الدروس كلها على يوتيوب، وما في هون شي للبيع.</p><div class="mx-foot-links"><a href="https://youtube.com/@mathsbila3o2de" rel="noopener noreferrer" target="_blank">يوتيوب</a><a href="https://www.behance.net/ezzatelsayed" rel="noopener noreferrer" target="_blank">Behance</a></div></div></footer></div></div><script src="assets-1.js"></script><script src="assets-2.js"></script><script src="assets-3.js"></script><script src="assets-4.js"></script><script src="assets-5.js"></script><script>(()=>{const assets=JSON.parse(globalThis.pageParts.join(''));const replace=s=>s.replace(/PAGE_ASSET_(\d+)_END/g,(_,i)=>assets[Number(i)]);const sheet=document.getElementById('page-css');sheet.textContent=replace(sheet.textContent);for(const img of document.querySelectorAll('img[data-page-asset]')){img.src=replace(img.dataset.pageAsset);img.removeAttribute('data-page-asset');}})();</script></body></html>
